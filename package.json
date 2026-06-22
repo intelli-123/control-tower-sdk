@@ -1,6 +1,7 @@
 {
-  "name": "control-tower-sdk",
+  "name": "@intelli-1113/control-tower-sdk",
   "version": "1.0.0",
+  "publishConfig": { "access": "public" },
   "description": "Drop-in SDK for Node.js agents to report status, tokens, cost and tool calls to the Agent Control Tower.",
   "type": "module",
   "main": "./controlTower.js",

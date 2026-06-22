@@ -5,7 +5,7 @@ Report your agent's status, tokens, cost and tool calls to the Agent Control Tow
 ## Install
 ```bash
 # from a published registry (once published)
-npm install control-tower-sdk
+npm install @intelli-1113/control-tower-sdk
 # or directly from git / a local tarball
 npm install git+https://your.git/control-tower-api.git#path:sdk/control-tower-js
 npm install ./control-tower-sdk-1.0.0.tgz     # after `npm pack`
@@ -17,7 +17,7 @@ export CONTROL_TOWER_URL=http://your-tower:3090
 export CONTROL_TOWER_AGENT_ID=weather-agent
 ```
 ```js
-import { ControlTower } from 'control-tower-sdk';
+import { ControlTower } from '@intelli-1113/control-tower-sdk';
 
 const ct = new ControlTower({ name: 'Weather Agent', framework: 'LangChain', model: 'gpt-4o' });
 ct.start({ tools });                       // begins heartbeats → agent auto-registers in the tower
@@ -50,7 +50,7 @@ npm i @arizeai/openinference-instrumentation-langchain   # LangChain JS
 # (or one line:  npm i @traceloop/node-server-sdk  — auto-covers OpenAI/Anthropic/LangChain)
 
 # 2. run with the preload (must load BEFORE your app)
-node --import control-tower-sdk/otel your-app.js
+node --import @intelli-1113/control-tower-sdk/otel your-app.js
 ```
 
 Reads the same env (`CONTROL_TOWER_URL`, `CONTROL_TOWER_AGENT_ID`, `CONTROL_TOWER_NAME`,
@@ -71,7 +71,7 @@ tool call (tokens, latency, errors) live:
 ```json
 "weather": {
   "command": "npx",
-  "args": ["-y","control-tower-mcp-proxy","--","npx","-y","@scope/weather-mcp@latest"],
+  "args": ["-y","-p","@intelli-1113/control-tower-sdk","control-tower-mcp-proxy","--","npx","-y","@scope/weather-mcp@latest"],
   "env": { "CONTROL_TOWER_URL":"http://localhost:3090","CONTROL_TOWER_AGENT_ID":"weather-mcp" }
 }
 ```
