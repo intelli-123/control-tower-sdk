@@ -1,0 +1,10 @@
+node_modules/
+*.tgz
+*.log
+.DS_Store
+# python
+__pycache__/
+*.pyc
+python/dist/
+python/build/
+*.egg-info/
